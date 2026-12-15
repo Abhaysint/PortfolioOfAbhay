@@ -15,8 +15,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Abhay's Portfolio",
-  description: "Modern and Minimalist Portfolio",
+  title: "Abhay Valiyaparambil | Software Engineer & AI Systems",
+  description:
+    "Software Engineer specializing in multi-agent LLM systems, RAG pipelines, cloud-native OData microservices, and full-stack platforms.",
 };
 
 export default function RootLayout({

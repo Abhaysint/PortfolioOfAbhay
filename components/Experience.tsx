@@ -1,37 +1,35 @@
 import React from "react";
 import { workExperience } from "@/data";
-// Remove the import of Button since we're not using it
-// import { Button } from "./ui/moving-border";
 
 const Experience = () => {
   return (
-    <div className="py-20 w-full">
-      <h1 className="heading">
-        My <span className="text-purple">work experience</span>
-      </h1>
+    <section className="py-20 w-full relative z-10" id="experience">
+      <div className="mb-10">
+        <p className="font-mono text-xs uppercase tracking-widest text-cyan-300 mb-2">
+          {`// Experience & Milestones`}
+        </p>
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-100">
+          My <span className="text-cyan-300">work experience</span>
+        </h2>
+      </div>
 
-      <div className="w-full mt-12 grid lg:grid-cols-2 grid-cols-1 gap-10">
+      <div className="w-full grid lg:grid-cols-4 grid-cols-1 gap-6">
         {workExperience.map((card) => (
           <div
             key={card.id}
-            className={`flex-1 text-black dark:text-white border border-neutral-200 dark:border-slate-800 rounded-2xl overflow-hidden ${card.className}`}
-            // Apply the styles that were previously on the Button component
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
-            }}
+            className={`flex-1 text-slate-100 border border-[#1B2230] bg-[#0D1117] hover:border-cyan-400/40 transition rounded-xl overflow-hidden ${card.className}`}
           >
-            <div className="flex flex-col lg:flex-row items-start lg:items-center p-6 md:p-8 lg:p-10 gap-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center p-6 md:p-7 gap-5">
               <img
                 src={card.thumbnail}
                 alt={card.title}
-                className="w-16 md:w-20 lg:w-32 flex-shrink-0"
+                className="w-14 md:w-16 flex-shrink-0"
               />
-              <div className="lg:ml-5 flex-grow">
-                <h1 className="text-start text-xl md:text-2xl font-bold">
+              <div className="flex-grow">
+                <h3 className="text-start text-lg md:text-xl font-bold text-slate-100">
                   {card.title}
-                </h1>
-                <p className="text-start text-white mt-3 font-semibold">
+                </h3>
+                <p className="text-start text-slate-400 text-sm mt-2 leading-relaxed">
                   {card.desc}
                 </p>
               </div>
@@ -39,7 +37,7 @@ const Experience = () => {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

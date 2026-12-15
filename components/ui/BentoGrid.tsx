@@ -1,10 +1,6 @@
 'use client'
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IoCopyOutline } from "react-icons/io5";
-
-// Also install this npm i --save-dev @types/react-lottie
-import Lottie from "react-lottie";
-
 
 import { cn } from "@/lib/utils";
 
@@ -13,6 +9,37 @@ import { BackgroundGradientAnimation } from "./GradientBg";
 import GridGlobe from "./GridGlobe";
 import animationData from "@/data/confetti.json";
 import MagicButton from "./MagicButton";
+
+const ConfettiLottie = ({ active }: { active: boolean }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!active || !containerRef.current) return;
+    let cancelled = false;
+    let animation: { destroy: () => void } | null = null;
+
+    import("lottie-web").then((lottie) => {
+      if (cancelled || !containerRef.current) return;
+      animation = lottie.default.loadAnimation({
+        container: containerRef.current,
+        renderer: "svg",
+        loop: true,
+        autoplay: true,
+        animationData,
+        rendererSettings: {
+          preserveAspectRatio: "xMidYMid slice",
+        },
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      animation?.destroy();
+    };
+  }, [active]);
+
+  return <div ref={containerRef} style={{ height: 200, width: 400 }} />;
+};
 
 export const BentoGrid = ({
   className,
@@ -54,24 +81,16 @@ export const BentoGridItem = ({
   titleClassName?: string;
   spareImg?: string;
 }) => {
-  const leftLists = ["React", "Nextjs", "Typescript"];
-  const rightLists = ["Tensorflow", "Python", "Flutter"];
+  const leftLists = ["Python", "TypeScript", "FastAPI"];
+  const rightLists = ["LangGraph", "React 19", "SAP CAP"];
 
   const [copied, setCopied] = useState(false);
-
-  const defaultOptions = {
-    loop: copied,
-    autoplay: copied,
-    animationData: animationData,
-    rendererSettings: {
-      preserveAspectRatio: "xMidYMid slice",
-    },
-  };
 
   const handleCopy = () => {
     const text = "abhayshaji7@gmail.com";
     navigator.clipboard.writeText(text);
     setCopied(true);
+    setTimeout(() => setCopied(false), 3000);
   };
 
   return (
@@ -178,11 +197,11 @@ export const BentoGridItem = ({
               {/* remove focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 */}
               {/* add handleCopy() for the copy the text */}
               <div
-                className={`absolute -bottom-5 right-0 ${copied ? "block" : "block"
-                  }`}
+                className={`absolute -bottom-5 right-0 pointer-events-none ${
+                  copied ? "block" : "hidden"
+                }`}
               >
-                {/* <img src="/confetti.gif" alt="confetti" /> */}
-                <Lottie options={defaultOptions} height={200} width={400} />
+                <ConfettiLottie active={copied} />
               </div>
 
               <MagicButton

@@ -8,27 +8,28 @@ const Footer = () => {
 
       <div className="flex flex-col items-center relative">
         <h1 className="heading lg:max-w-[45vw] text-center">
-          Ready to take <span className="text-purple">your</span> digital
-          presence to the next level?
+          Let&apos;s build <span className="text-cyan-300">intelligent</span> and
+          scalable systems together
         </h1>
-        <p className="text-gray-200 md:mt-10 my-5 text-center">
-          Reach out to me today and let&apos;s discuss how I can help you achieve
-          your goals.
+        <p className="text-slate-400 md:mt-8 my-5 text-center max-w-xl">
+          Open to Software Engineering &amp; AI Systems roles — reach out to
+          connect or collaborate.
         </p>
         <a href="mailto:abhayshaji7@gmail.com">
           <MagicButton
             title="Let's get in touch"
             icon={<FaLocationArrow />}
             position="right"
+            otherClasses="!bg-[#0D1117]"
           />
         </a>
       </div>
-      <div className="flex mt-16 md:flex-row flex-col justify-between items-center relative">
-        <p className="md:text-base text-sm md:font-normal font-light">
-          &copy; {new Date().getFullYear()} Abhay Shaji
+      <div className="flex mt-16 pt-6 border-t border-[#1B2230] md:flex-row flex-col justify-between items-center relative gap-4">
+        <p className="font-mono text-xs text-slate-500">
+          &copy; {new Date().getFullYear()} Abhay Valiyaparambil • abhayshaji7@gmail.com
         </p>
 
-        <div className="flex items-center md:gap-3 gap-6">
+        <div className="flex items-center md:gap-3 gap-5">
           {socialMedia.map((info) => (
             <a
               key={info.id}
@@ -36,7 +37,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={info.name}
-              className="w-10 h-10 cursor-pointer flex justify-center items-center backdrop-blur-lg saturate-180 bg-opacity-75 bg-gray-800 rounded-lg border border-gray-700"
+              className="w-10 h-10 cursor-pointer flex justify-center items-center bg-[#0D1117] hover:border-cyan-400/50 transition rounded-lg border border-[#1B2230]"
             >
               <img src={info.img} alt={info.name} width={20} height={20} />
             </a>
